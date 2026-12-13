@@ -31,9 +31,18 @@ contributed by `adam-dej <https://github.com/adam-dej>`_ - many thanks!
 
 import time
 import logging
-from pkg_resources import parse_version
 
 log = logging.getLogger(__name__)
+
+
+def parse_version(version):
+    """Parse a dotted ZFS version such as "2.1.5" into a comparable tuple of ints."""
+    parts = []
+    for part in version.split("."):
+        digits = "".join(c for c in part if c.isdigit())
+        parts.append(int(digits) if digits else 0)
+    return tuple(parts)
+
 
 import core.module
 
