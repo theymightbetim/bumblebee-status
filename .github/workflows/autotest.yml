@@ -31,6 +31,10 @@ jobs:
         run: sudo apt-get update
       - name: Install Ubuntu dependencies
         run: sudo apt-get install -y libdbus-1-dev libgit2-dev libvirt-dev taskwarrior libglib2.0-dev rofi libpulse0
+      - name: Pin libvirt-python for Python 3.8
+        # Releases from 12.6 use 3.9-only syntax while still declaring >=3.6; 10.0.0 matches Ubuntu 24.04's libvirt.
+        if: matrix.python-version == '3.8'
+        run: pip install 'libvirt-python==10.0.0'
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
