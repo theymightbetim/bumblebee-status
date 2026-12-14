@@ -43,9 +43,10 @@ jobs:
         run: |
           rm -f /etc/apt/sources.list.d/*
           printf 'deb http://archive.debian.org/debian bullseye main\ndeb http://archive.debian.org/debian-security bullseye-security main\n' > /etc/apt/sources.list
-      - name: Update Ubuntu
+      # $(command -v sudo) is sudo on the runners and empty in the python:3.6 container, which runs as root without sudo.
+      - name: Update apt package lists
         run: $(command -v sudo) apt-get update
-      - name: Install Ubuntu dependencies
+      - name: Install system dependencies
         run: $(command -v sudo) apt-get install -y libdbus-1-dev libgit2-dev libvirt-dev taskwarrior libglib2.0-dev rofi libpulse0
       - name: Install what the Ubuntu runners already have (locale, killall)
         if: ${{ matrix.container }}

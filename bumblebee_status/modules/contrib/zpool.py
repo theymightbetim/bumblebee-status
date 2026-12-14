@@ -35,6 +35,11 @@ import logging
 
 log = logging.getLogger(__name__)
 
+import core.module
+
+import util.cli
+import util.format
+
 
 def parse_version(version):
     """Turn a ZFS version such as "2.1.5" into a comparable tuple.
@@ -50,12 +55,6 @@ def parse_version(version):
         prerelease = prerelease or bool(tail)
     numbers += [0] * (3 - len(numbers))
     return tuple(numbers) + (0 if prerelease else 1,)
-
-
-import core.module
-
-import util.cli
-import util.format
 
 
 class Module(core.module.Module):
